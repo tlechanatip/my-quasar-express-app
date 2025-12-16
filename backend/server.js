@@ -21,6 +21,15 @@ if (!fs.existsSync(logsDir)) {
 }
 
 
+// Root Endpoint
+app.get('/', (req, res) =>{
+  res.json({
+    message: 'API is running',
+    timestamp: new Date().toISOString()
+  })
+})
+
+
 // Endpoint demo: Return Git + Docker info และ log request
 app.get('/api/demo', (req, res) => {
   const logMessage = `Request at ${new Date().toISOString()}: ${req.ip}\n`;
@@ -29,9 +38,9 @@ app.get('/api/demo', (req, res) => {
 
   res.json({
     student: {
-      name: "ชนาธิป", 
-      surname: "สร้อยจิตร",          
-      id: "6604101318"          
+      name: "ชนาธิป",
+      surname: "สร้อยจิตร",
+      id: "6604101318"
     },
     git: {
       title: 'Advanced Git Workflow',
